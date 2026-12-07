@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b2a4a">
+<title>Bom Nước</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- MENU -->
+<section id="menu" class="screen active sky-bg">
+  <div class="sky" aria-hidden="true">
+    <span class="sun"></span>
+    <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span><span class="cloud c4"></span>
+  </div>
+  <div class="menu-wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="deco-item di1">💣</span><span class="deco-item di2">🎈</span><span class="deco-item di3">👟</span>
+        <span class="deco-item di4">❤️</span><span class="deco-item di5">👼</span><span class="deco-item di6">💦</span>
+        <span class="spark sp1">✦</span><span class="spark sp2">✦</span><span class="spark sp3">✧</span><span class="spark sp4">✦</span>
+        <h1 class="logo" data-home title="Về trang chủ"><span class="drop dl"></span><span class="l1">Bom</span> <span class="l2">Nước</span><span class="drop dr"></span></h1>
+      </div>
+      <p class="tagline">Ném bóng nước, bật khiên, dựng chướng ngại — ai trụ lại cuối cùng là người thắng!</p>
+      <canvas id="heroCv" aria-label="Các nhân vật"></canvas>
+      <div class="namebox">
+        <span class="nb-ic">😊</span>
+        <input id="nameInput" maxlength="14" placeholder="Nhập tên của bạn..." aria-label="Tên của bạn">
+        <button class="btn3d yellow" id="playNow">▶ CHƠI NGAY</button>
+      </div>
+    </header>
+
+    <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q 75 0 150 30 T 300 30 T 450 30 T 600 30 T 750 30 T 900 30 T 1050 30 T 1200 30 V60 H0Z"/></svg>
+    <div class="ribbon"><span>🏆 Tối đa 4 người mỗi phòng</span><span>📱 Chơi trên máy tính &amp; điện thoại</span><span>🤝 Đấu đơn hoặc đấu đôi</span></div>
+    <div class="modes">
+      <article class="mode m-bot">
+        <div class="mh"><span class="mi">🤖</span><div><h2>Chơi với máy</h2><p>Luyện tay với máy, không cần mạng.</p></div></div>
+        <div class="mbody">
+          <button class="opt" data-offline="solo"><b>⚔️ Đấu đơn</b><small>Bạn đấu với 3 máy, mỗi người một phe</small></button>
+          <button class="opt" data-offline="duo"><b>👥 Đấu đôi</b><small>Bạn + 1 máy đồng đội đấu với 2 máy</small></button>
+          <p class="keys-hint">⌨️ Mũi tên / WASD · <kbd>Space</kbd> bom · <kbd>2</kbd> khiên · <kbd>3</kbd> chướng ngại · <kbd>4</kbd> hồi sinh</p>
+        </div>
+      </article>
+
+      <article class="mode m-two">
+        <div class="mh"><span class="mi">🎮</span><div><h2>2 người cùng máy</h2><p>Rủ bạn bè ngồi chung một bàn phím.</p></div></div>
+        <div class="mbody">
+          <label class="mini-field">Tên người chơi 2 <input id="name2Input" maxlength="14" placeholder="Người chơi 2"></label>
+          <div class="opt-grid">
+            <button class="opt" data-local="pvp"><b>⚔️ 1 vs 1</b><small>Đối đầu trực tiếp</small></button>
+            <button class="opt" data-local="coop"><b>🤝 Hợp sức</b><small>Hai bạn vs 2 máy</small></button>
+            <button class="opt" data-local="duo2"><b>👥 Đấu đôi</b><small>Mỗi người + 1 máy</small></button>
+            <button class="opt" data-local="ffa"><b>💥 Hỗn chiến</b><small>2 bạn + 2 máy</small></button>
+          </div>
+          <p class="keys-hint" id="twoKeysHint"></p>
+          <button class="btn3d white small" id="keysBtn">⌨️ Cài đặt phím</button>
+        </div>
+      </article>
+
+      <article class="mode m-online" id="onlineBlock">
+        <div class="mh"><span class="mi">🌐</span><div><h2>Trực tuyến <span id="netStatus" class="tag-pill">đang kết nối...</span></h2><p>Phòng tối đa 4 người, ghép ngẫu nhiên hoặc tự tạo.</p></div></div>
+        <div class="mbody">
+          <div id="onlineControls" class="hidden">
+            <div class="row">
+              <select id="quickMode" aria-label="Chế độ ghép"><option value="solo">Đấu đơn</option><option value="duo">Đấu đôi</option></select>
+              <button class="btn3d green" id="quickBtn">🎲 Ghép ngẫu nhiên</button>
+            </div>
+            <div class="row">
+              <select id="createMode" aria-label="Chế độ phòng"><option value="solo">Đấu đơn</option><option value="duo">Đấu đôi</option></select>
+              <label class="chk"><input type="checkbox" id="createPublic" checked> Công khai</label>
+              <button class="btn3d white small" id="createBtn">➕ Tạo phòng</button>
+            </div>
+            <div class="row">
+              <input id="codeInput" maxlength="4" placeholder="MÃ PHÒNG" aria-label="Mã phòng" class="code-in">
+              <button class="btn3d white small" id="joinBtn">Vào phòng</button>
+            </div>
+            <h3>Phòng đang mở</h3>
+            <ul id="roomList" class="list"><li class="muted">Chưa có phòng nào.</li></ul>
+          </div>
+          <p id="offlineNote" class="note hidden">📡 Chưa kết nối được máy chủ. Muốn chơi trực tuyến, hãy chạy <code>npm start</code> rồi mở trang từ máy chủ đó (xem README). Bạn vẫn có thể chơi với máy hoặc 2 người cùng máy ngay bây giờ!</p>
+        </div>
+      </article>
+    </div>
+
+    <section class="howto">
+      <h2 class="sec-title">Ba kỹ năng của bạn</h2>
+      <div class="skills-show">
+        <div class="sk"><span class="ski">💣</span><h3>Đặt bom nước</h3><p>Nổ sau 3 giây theo hình dấu cộng. Trúng bom mà không có khiên sẽ bị trọng thương.</p></div>
+        <div class="sk"><span class="ski">🛡️</span><h3>Mở khiên</h3><p>Bảo vệ 3 giây. Mỗi quả bom chạm khiên chỉ trừ 10% máu tối đa.</p></div>
+        <div class="sk"><span class="ski">🧱</span><h3>Dựng chướng ngại</h3><p>Đặt ngay trước mặt, chặn trọn một lần nổ rồi vỡ. Không ai đi xuyên qua được.</p></div>
+      </div>
+      <h2 class="sec-title">Vật phẩm</h2>
+      <div class="items-show">
+        <span>👼 Thuốc hồi sinh</span><span>💦 Tăng tầm nổ</span><span>👟 Tăng tốc chạy</span><span>🎈 Thêm bom</span><span>❤️ Hồi máu</span>
+      </div>
+      <details class="rules">
+        <summary>📖 Luật chơi đầy đủ</summary>
+        <ul>
+          <li>Bản đồ 10×10 ô, có sẵn chướng ngại phá được. Phá chướng ngại có sẵn có 40% rơi vật phẩm, chướng ngại người chơi đặt có 10%.</li>
+          <li>Bom nổ hình dấu cộng dài 3 ô; mỗi vật phẩm 💦 tăng thêm 1 ô mỗi hướng. Bom nổ dây chuyền.</li>
+          <li>Trọng thương: có 10 giây để dùng 👼 thuốc hồi sinh hoặc được đồng đội chạm vào cứu (đấu đôi), nếu không sẽ chết.</li>
+          <li>Trận đấu kết thúc khi mọi đối thủ đã chết. Thành viên cuối của các đội chết cùng lúc → <b>Hòa</b>.</li>
+          <li>Điện thoại: dùng cần điều hướng ảo và các nút kỹ năng trên màn hình.</li>
+        </ul>
+      </details>
+    </section>
+  </div>
+</section>
+
+<!-- CÀI ĐẶT PHÍM -->
+<div id="keysModal" class="modal hidden" role="dialog" aria-label="Cài đặt phím">
+  <div class="modal-card">
+    <h2>⌨️ Cài đặt phím — 2 người chơi</h2>
+    <p class="muted">Bấm vào ô rồi nhấn phím muốn dùng (Esc để hủy). Phím đặt bom cố định: <b>Shift trái</b> cho P1, <b>Shift phải</b> cho P2.</p>
+    <table class="keys-table"><thead><tr><th>Hành động</th><th>P1</th><th>P2</th></tr></thead><tbody id="keysBody"></tbody></table>
+    <div class="row center">
+      <button class="btn3d white small" id="keysReset">Khôi phục mặc định</button>
+      <button class="btn3d yellow small" id="keysClose">Xong</button>
+    </div>
+  </div>
+</div>
+
+<!-- PHÒNG CHỜ -->
+<section id="lobby" class="screen sky-bg">
+  <div class="panel">
+    <button class="minilogo" data-home title="Về trang chủ"><span class="l1">Bom</span> <span class="l2">Nước</span></button>
+    <h1 id="roomTitle">Phòng</h1>
+    <p class="sub">Mã phòng: <b id="roomCode" class="code">----</b> · <span id="roomMode"></span> · tối đa 4 người</p>
+    <p id="autoStart" class="tag hidden"></p>
+    <ul id="playerList" class="list players"></ul>
+    <div class="row" id="teamRow">
+      <button class="btn" data-team="0">Vào đội Đỏ</button>
+      <button class="btn" data-team="1">Vào đội Xanh</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="addBotBtn">🤖 Thêm máy</button>
+      <button class="btn primary" id="startBtn">▶ Bắt đầu</button>
+      <button class="btn danger" id="leaveBtn">Rời phòng</button>
+    </div>
+    <p class="muted" id="hostNote"></p>
+  </div>
+</section>
+
+<!-- TRẬN ĐẤU -->
+<section id="game" class="screen">
+  <div id="controlsTop" class="hidden"></div>
+  <div id="hud"></div>
+  <div id="stage"><canvas id="cv"></canvas>
+    <button class="minilogo ingame" data-home title="Về trang chủ"><span class="l1">Bom</span> <span class="l2">Nước</span></button>
+    <div id="overlay" class="hidden">
+      <div class="panel small">
+        <button class="minilogo" data-home title="Về trang chủ" style="margin-bottom:6px"><span class="l1">Bom</span> <span class="l2">Nước</span></button>
+        <h1 id="resultText">Chiến thắng!</h1>
+        <p id="resultSub" class="sub"></p>
+        <div class="row center">
+          <button class="btn primary" id="againBtn">Chơi lại</button>
+          <button class="btn" id="menuBtn">Về menu</button>
+        </div>
+      </div>
+    </div>
+    <button id="quitBtn" title="Thoát">✕</button>
+  </div>
+  <div id="controls"></div>
+</section>
+
+<div id="toast"></div>
+<script src="engine.js"></script>
+<script src="client.js"></script>
+</body>
+</html>
